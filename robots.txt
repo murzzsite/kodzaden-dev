@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /kodzaden-dev/materials.html
+Disallow: /kodzaden-dev/scripts.html
+Disallow: /kodzaden-dev/presentation.html
+Disallow: /kodzaden-dev/outreach.html

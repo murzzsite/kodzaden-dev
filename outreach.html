@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Холодные сообщения - Код за день</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.doc-bar { position: sticky; top: 0; z-index: 50; background: var(--tile); border-bottom: 1px solid var(--soft); }
+.doc-bar__in { max-width: 1040px; margin: 0 auto; min-height: 60px; padding: 8px 16px; display: flex; align-items: center; gap: 16px; }
+.doc-bar__link { margin-left: auto; }
+.doc { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; }
+.doc-tag { display: inline-block; background: var(--soft); color: var(--deep); font-size: var(--t-s); font-weight: 700; padding: 6px 12px; margin-bottom: 16px; }
+.doc-h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; margin: 0 0 16px; }
+.doc-lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 720px; margin: 0 0 32px; }
+.doc-sec { margin-top: 48px; }
+.doc-h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.12; letter-spacing: -.02em; font-weight: 800; margin: 0 0 16px; text-wrap: balance; }
+.doc-h3 { font-size: 20px; line-height: 1.25; font-weight: 800; margin: 0 0 10px; }
+.doc-card { background: var(--tile); padding: 24px; margin-bottom: 8px; }
+.doc-card--soft { background: var(--soft); }
+.doc-card--accent { background: var(--accent); color: var(--on-accent); }
+.doc-card--deep { background: var(--deep); color: var(--on-accent); }
+.doc-card p + p, .doc-card p + ul, .doc-card ul + p { margin-top: 10px; }
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px; }
+.doc-grid .doc-card { margin-bottom: 0; }
+.doc-note { font-size: var(--t-s); color: var(--muted); margin-top: 8px; }
+.doc-card--accent .doc-note, .doc-card--deep .doc-note { color: rgba(255,255,255,.8); }
+.doc-list { list-style: none; padding: 0; margin: 0; }
+.doc-list li { position: relative; padding-left: 22px; margin-top: 8px; }
+.doc-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; background: var(--accent); }
+.doc-card--accent .doc-list li::before, .doc-card--deep .doc-list li::before { background: #fff; }
+.doc-steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 8px; }
+.doc-steps > li { counter-increment: s; background: var(--tile); padding: 20px 24px 20px 72px; position: relative; }
+.doc-steps > li::before { content: counter(s); position: absolute; left: 24px; top: 18px; font-weight: 800; font-size: 28px; line-height: 1; color: var(--accent); }
+.say { border-left: 4px solid var(--accent); background: var(--ground); padding: 12px 16px; margin: 12px 0; }
+.say b { display: block; font-size: var(--t-s); color: var(--accent); margin-bottom: 4px; }
+.say--them { border-left-color: var(--muted); }
+.say--them b { color: var(--muted); }
+.doc-card--soft .say { background: var(--tile); }
+.msg-box { background: var(--ground); padding: 16px; margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.price-row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--soft); }
+.price-row:last-child { border-bottom: 0; }
+.price-row b { white-space: nowrap; color: var(--accent); }
+.big { display: block; font-size: clamp(36px, 5vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -.03em; margin-bottom: 10px; }
+.doc .btn { white-space: normal; text-align: center; line-height: 1.2; padding-top: 10px; padding-bottom: 10px; }
+.doc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; align-items: center; }
+.hub-card { display: flex; flex-direction: column; text-decoration: none; min-height: 220px; transition: transform .25s var(--ease); }
+.hub-card:hover { transform: translateY(-3px); }
+.hub-card .doc-h3 { font-size: 24px; }
+.hub-card span.go { margin-top: auto; padding-top: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+.doc a:not(.btn):not(.hub-card) { color: var(--accent); font-weight: 700; }
+.doc-card--accent a:not(.btn), .doc-card--deep a:not(.btn) { color: #fff; }
+.copy-btn { margin-top: 12px; min-height: 44px; padding: 0 18px; border: 2px solid var(--accent); background: transparent; color: var(--accent); font: 700 var(--t-s)/1 "Manrope", sans-serif; cursor: pointer; }
+.copy-btn:hover { background: var(--soft); }
+@media (max-width: 560px) {
+  .doc { padding-top: 28px; }
+  .doc-card { padding: 20px 16px; }
+  .doc-steps > li { padding: 18px 16px 18px 56px; }
+  .doc-steps > li::before { left: 16px; }
+  .price-row { flex-direction: column; gap: 4px; }
+  .doc-bar .logo span { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="doc-bar">
+  <div class="doc-bar__in">
+    <a class="logo" href="index.html"><img src="assets/logo-192.png" width="36" height="36" alt=""><span>Код за день</span></a>
+    <a class="btn btn--sm doc-bar__link" href="materials.html">Все материалы</a>
+  </div>
+</header>
+
+<main class="doc">
+  <span class="doc-tag">Холодные сообщения</span>
+  <h1 class="doc-h1">Первые сообщения владельцам бизнеса</h1>
+  <p class="doc-lead">По одному сообщению на сегмент. Коротко, без терминов, с одной конкретной задачей и одним простым вопросом в конце. Цель первого сообщения не продать, а получить ответ «да, у нас такое есть».</p>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">Правила</h2>
+    <div class="doc-card doc-card--soft">
+      <ul class="doc-list">
+        <li>Обращаемся по имени, если оно известно, на «вы».</li>
+        <li>Одна боль сегмента и одно решение, без списка всех услуг.</li>
+        <li>Цена «от» и срок сразу: это снимает страх «дорого и долго».</li>
+        <li>В конце вопрос, на который легко ответить «да» или «нет».</li>
+        <li>Не больше двух напоминаний. Нет ответа, значит не сейчас.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">1. Селлеры маркетплейсов</h2>
+    <div class="doc-card">
+      <div class="msg-box" id="m1">Здравствуйте, [имя]! Меня зовут Никита, «Код за день», автоматизируем рутину для малого бизнеса.
+
+Часто вижу, что у селлеров кто-то вручную переписывает цены конкурентов или сводит данные из личного кабинета маркетплейса в таблицу. Это можно отдать программе: она сама соберёт данные в таблицу, хоть каждое утро.
+
+Простой сбор данных от 1 500 ₽, выгрузка из маркетплейса в таблицу от 3 000 ₽, обычно за 1-3 дня. Цена фиксированная, остаток оплаты только после проверки.
+
+Есть у вас такая ручная работа с ценами или отчётами?</div>
+      <button class="copy-btn" type="button" data-copy="m1">Скопировать</button>
+    </div>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">2. Салоны и клиники</h2>
+    <div class="doc-card">
+      <div class="msg-box" id="m2">Здравствуйте, [имя]! Меня зовут Никита, «Код за день», делаем ботов и автоматизацию для малого бизнеса.
+
+В салонах и клиниках администратор часто весь день отвечает на одни и те же вопросы и записывает клиентов вручную. Бот в Telegram или MAX может делать это сам, круглосуточно: ответить на вопросы, записать и напомнить о визите.
+
+Простой бот от 1 000 ₽, бот для записи клиентов с панелью управления от 6 000 ₽. Цена фиксированная, остаток оплаты после проверки.
+
+Как у вас сейчас устроена запись клиентов?</div>
+      <button class="copy-btn" type="button" data-copy="m2">Скопировать</button>
+    </div>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">3. Отделы продаж на Битрикс24 / amoCRM</h2>
+    <div class="doc-card">
+      <div class="msg-box" id="m3">Здравствуйте, [имя]! Меня зовут Никита, «Код за день», настраиваем связку CRM с сайтом, таблицами и мессенджерами.
+
+Если заявки с сайта переносят в CRM руками или менеджеры узнают о них с опозданием, это легко исправить: каждая заявка сама попадает в Битрикс24 или amoCRM, менеджер сразу получает уведомление в Telegram.
+
+Заявки с сайта в CRM от 3 000 ₽, уведомления из CRM в Telegram от 3 000 ₽, обычно за 1-3 дня. Цена фиксированная, остаток после проверки.
+
+Все ли заявки у вас сейчас сами попадают в CRM?</div>
+      <button class="copy-btn" type="button" data-copy="m3">Скопировать</button>
+    </div>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">4. Компании на 1С</h2>
+    <div class="doc-card">
+      <div class="msg-box" id="m4">Здравствуйте, [имя]! Меня зовут Никита, «Код за день», дорабатываем 1С и связываем её с другими программами.
+
+Частая ситуация: нужного отчёта в 1С нет, и его собирают вручную, или остатки на сайте не совпадают с 1С. Это решается без большого проекта: новый отчёт, выгрузка в таблицу или Telegram, обмен с сайтом.
+
+Мелкая доработка от 2 000 ₽, новый отчёт или печатная форма от 3 000 ₽, выгрузка из 1С от 5 000 ₽. Цена фиксированная, остаток оплаты после проверки.
+
+Есть что-то в 1С, что сейчас приходится делать руками?</div>
+      <button class="copy-btn" type="button" data-copy="m4">Скопировать</button>
+    </div>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">Ответ на «А вы кто?»</h2>
+    <div class="doc-card doc-card--soft">
+      <div class="msg-box" id="m5" style="background:#fff">Я Никита, основатель «Кода за день». Делаем ботов в Telegram и MAX, сбор данных, связку 1С и CRM для малого бизнеса. Каждый проект веду сам, от оценки до сдачи, и общаетесь вы напрямую со мной. Работаю официально как самозанятый, по договору-оферте, на каждую оплату чек.
+
+Условия простые: 20 % до начала, остаток после проверки результата, 14 дней правок бесплатно, код ваш. Сайт: kodzaden.com
+
+Если расскажете, что хотите упростить, назову цену и срок бесплатно.</div>
+      <button class="copy-btn" type="button" data-copy="m5">Скопировать</button>
+    </div>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">Напоминания, если нет ответа</h2>
+    <div class="doc-grid">
+      <div class="doc-card">
+        <h3 class="doc-h3">Через 2-3 дня</h3>
+        <div class="msg-box" id="m6">[Имя], здравствуйте! Возвращаюсь к своему сообщению. Если удобнее, можно просто описать одну задачу, которая отнимает время, хоть голосовым. Оценю бесплатно и отвечу в течение дня.</div>
+        <button class="copy-btn" type="button" data-copy="m6">Скопировать</button>
+      </div>
+      <div class="doc-card">
+        <h3 class="doc-h3">Ещё через неделю</h3>
+        <div class="msg-box" id="m7">[Имя], последнее сообщение, больше не беспокою. Если когда-нибудь понадобится бот, выгрузка данных или связка программ, пишите в @kodzaden_bot: оценка бесплатная, цена фиксированная, остаток оплаты после проверки. Хорошего дня!</div>
+        <button class="copy-btn" type="button" data-copy="m7">Скопировать</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="doc-actions">
+    <a class="btn" href="materials.html">Все материалы</a>
+    <a class="btn btn--ink" href="scripts.html">Скрипты продаж</a>
+  </div>
+</main>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.getAttribute('data-copy'));
+    if (!el || !navigator.clipboard) return;
+    navigator.clipboard.writeText(el.innerText.trim()).then(function () {
+      b.textContent = 'Скопировано';
+      setTimeout(function () { b.textContent = 'Скопировать'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"kodzaden-dev",p:location.pathname.replace(/^\/kodzaden-dev/,"")||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+</body>
+</html>

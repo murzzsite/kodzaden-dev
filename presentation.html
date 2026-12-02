@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Код за день: автоматизация для малого бизнеса</title>
+<meta name="description" content="Боты Telegram и MAX, сбор данных, связка 1С и CRM, серверная часть. Фиксированная цена от 1 000 ₽, срок 1-3 дня, остаток оплаты после проверки.">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.doc-bar { position: sticky; top: 0; z-index: 50; background: var(--tile); border-bottom: 1px solid var(--soft); }
+.doc-bar__in { max-width: 1040px; margin: 0 auto; min-height: 60px; padding: 8px 16px; display: flex; align-items: center; gap: 16px; }
+.doc-bar__link { margin-left: auto; }
+.doc { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; }
+.doc-tag { display: inline-block; background: var(--soft); color: var(--deep); font-size: var(--t-s); font-weight: 700; padding: 6px 12px; margin-bottom: 16px; }
+.doc-h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; margin: 0 0 16px; }
+.doc-lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 720px; margin: 0 0 32px; }
+.doc-sec { margin-top: 48px; }
+.doc-h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.12; letter-spacing: -.02em; font-weight: 800; margin: 0 0 16px; text-wrap: balance; }
+.doc-h3 { font-size: 20px; line-height: 1.25; font-weight: 800; margin: 0 0 10px; }
+.doc-card { background: var(--tile); padding: 24px; margin-bottom: 8px; }
+.doc-card--soft { background: var(--soft); }
+.doc-card--accent { background: var(--accent); color: var(--on-accent); }
+.doc-card--deep { background: var(--deep); color: var(--on-accent); }
+.doc-card p + p, .doc-card p + ul, .doc-card ul + p { margin-top: 10px; }
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px; }
+.doc-grid .doc-card { margin-bottom: 0; }
+.doc-note { font-size: var(--t-s); color: var(--muted); margin-top: 8px; }
+.doc-card--accent .doc-note, .doc-card--deep .doc-note { color: rgba(255,255,255,.8); }
+.doc-list { list-style: none; padding: 0; margin: 0; }
+.doc-list li { position: relative; padding-left: 22px; margin-top: 8px; }
+.doc-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; background: var(--accent); }
+.doc-card--accent .doc-list li::before, .doc-card--deep .doc-list li::before { background: #fff; }
+.doc-steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 8px; }
+.doc-steps > li { counter-increment: s; background: var(--tile); padding: 20px 24px 20px 72px; position: relative; }
+.doc-steps > li::before { content: counter(s); position: absolute; left: 24px; top: 18px; font-weight: 800; font-size: 28px; line-height: 1; color: var(--accent); }
+.say { border-left: 4px solid var(--accent); background: var(--ground); padding: 12px 16px; margin: 12px 0; }
+.say b { display: block; font-size: var(--t-s); color: var(--accent); margin-bottom: 4px; }
+.say--them { border-left-color: var(--muted); }
+.say--them b { color: var(--muted); }
+.doc-card--soft .say { background: var(--tile); }
+.msg-box { background: var(--ground); padding: 16px; margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.price-row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--soft); }
+.price-row:last-child { border-bottom: 0; }
+.price-row b { white-space: nowrap; color: var(--accent); }
+.big { display: block; font-size: clamp(36px, 5vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -.03em; margin-bottom: 10px; }
+.doc .btn { white-space: normal; text-align: center; line-height: 1.2; padding-top: 10px; padding-bottom: 10px; }
+.doc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; align-items: center; }
+.hub-card { display: flex; flex-direction: column; text-decoration: none; min-height: 220px; transition: transform .25s var(--ease); }
+.hub-card:hover { transform: translateY(-3px); }
+.hub-card .doc-h3 { font-size: 24px; }
+.hub-card span.go { margin-top: auto; padding-top: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+.doc a:not(.btn):not(.hub-card) { color: var(--accent); font-weight: 700; }
+.doc-card--accent a:not(.btn), .doc-card--deep a:not(.btn) { color: #fff; }
+.copy-btn { margin-top: 12px; min-height: 44px; padding: 0 18px; border: 2px solid var(--accent); background: transparent; color: var(--accent); font: 700 var(--t-s)/1 "Manrope", sans-serif; cursor: pointer; }
+.copy-btn:hover { background: var(--soft); }
+@media (max-width: 560px) {
+  .doc { padding-top: 28px; }
+  .doc-card { padding: 20px 16px; }
+  .doc-steps > li { padding: 18px 16px 18px 56px; }
+  .doc-steps > li::before { left: 16px; }
+  .price-row { flex-direction: column; gap: 4px; }
+  .doc-bar .logo span { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="doc-bar">
+  <div class="doc-bar__in">
+    <a class="logo" href="index.html"><img src="assets/logo-192.png" width="36" height="36" alt=""><span>Код за день</span></a>
+    <a class="btn btn--sm doc-bar__link" href="index.html">На сайт</a>
+  </div>
+</header>
+
+<main class="doc">
+  <span class="doc-tag">Код за день</span>
+  <h1 class="doc-h1">Автоматизация за 1-3 дня от 1 000 ₽ по фиксированной цене</h1>
+  <p class="doc-lead">Боты в Telegram и MAX, сбор данных с сайтов, связка 1С и CRM, серверная часть для приложений. Для малого бизнеса без своего программиста: опишите задачу своими словами, а цену и срок мы назовём заранее.</p>
+  <div class="doc-actions">
+    <a class="btn" href="https://t.me/kodzaden_bot" target="_blank" rel="noopener">Описать задачу в Telegram</a>
+  </div>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">Что мы убираем из вашего дня</h2>
+    <div class="doc-grid">
+      <div class="doc-card">
+        <h3 class="doc-h3">Заявки теряются</h3>
+        <p>Каждая заявка с сайта сразу приходит менеджеру в Telegram и записывается в таблицу или CRM.</p>
+      </div>
+      <div class="doc-card doc-card--soft">
+        <h3 class="doc-h3">Одни и те же вопросы</h3>
+        <p>Бот сам отвечает клиентам, записывает их и напоминает о визите, круглосуточно.</p>
+      </div>
+      <div class="doc-card">
+        <h3 class="doc-h3">Ручной перенос данных</h3>
+        <p>Программы сами передают данные друг другу: сайт, 1С, CRM, таблицы, мессенджеры.</p>
+      </div>
+      <div class="doc-card doc-card--soft">
+        <h3 class="doc-h3">Отчёты по полдня</h3>
+        <p>Отчёт из нескольких систем собирается сам и приходит в мессенджер.</p>
+      </div>
+      <div class="doc-card">
+        <h3 class="doc-h3">Цены конкурентов вручную</h3>
+        <p>Программа сама собирает данные с сайтов и маркетплейсов в таблицу.</p>
+      </div>
+      <div class="doc-card doc-card--soft">
+        <h3 class="doc-h3">Десяток Excel-таблиц</h3>
+        <p>Одна программа для заказов, клиентов и склада под ваши процессы.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">Популярные задачи и цены</h2>
+    <div class="doc-card">
+      <div class="price-row"><span>Простой Telegram-бот: меню, ответы, заявки</span><b>от 1 000 ₽</b></div>
+      <div class="price-row"><span>Простой бот в MAX: меню и заявки</span><b>от 1 000 ₽</b></div>
+      <div class="price-row"><span>Исправление ошибки или небольшая доработка программы</span><b>от 1 000 ₽</b></div>
+      <div class="price-row"><span>Простой парсер одного сайта в Excel</span><b>от 1 500 ₽</b></div>
+      <div class="price-row"><span>Мелкая доработка или исправление в 1С</span><b>от 2 000 ₽</b></div>
+      <div class="price-row"><span>Заявки с сайта в Telegram и таблицу</span><b>от 3 000 ₽</b></div>
+      <div class="price-row"><span>Заявки с сайта в CRM (Битрикс24, amoCRM)</span><b>от 3 000 ₽</b></div>
+      <div class="price-row"><span>Выгрузка данных из сервиса (маркетплейс, CRM) в таблицу</span><b>от 3 000 ₽</b></div>
+      <div class="price-row"><span>Новый отчёт или печатная форма в 1С</span><b>от 3 000 ₽</b></div>
+      <div class="price-row"><span>Бот в MAX для записи клиентов с панелью управления</span><b>от 6 000 ₽</b></div>
+      <div class="price-row"><span>Ежедневные отчёты из нескольких систем</span><b>от 8 000 ₽</b></div>
+      <div class="price-row"><span>Обмен 1С с сайтом или сервисом</span><b>от 12 000 ₽</b></div>
+    </div>
+    <p class="doc-note">Полный прайс на сайте. Точную цену называем бесплатно после описания задачи и фиксируем до начала работы.</p>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">Как мы работаем</h2>
+    <ol class="doc-steps">
+      <li><h3 class="doc-h3">Вы описываете задачу</h3><p>В Telegram, своими словами, можно голосовым. Разбираться в технике не нужно.</p></li>
+      <li><h3 class="doc-h3">Мы называем цену и срок</h3><p>Бесплатно, отвечаем в течение дня. Цена фиксируется и не растёт.</p></li>
+      <li><h3 class="doc-h3">Вы вносите предоплату 20 %</h3><p>И мы начинаем. На каждую оплату выдаём чек.</p></li>
+      <li><h3 class="doc-h3">Делаем и показываем</h3><p>Показываем, что получается, на понятном примере. Простые задачи занимают день, остальные 1-3 дня.</p></li>
+      <li><h3 class="doc-h3">Вы проверяете и оплачиваете остаток</h3><p>Только после того, как убедились, что всё работает.</p></li>
+    </ol>
+  </section>
+
+  <section class="doc-sec">
+    <h2 class="doc-h2">Условия без сюрпризов</h2>
+    <div class="doc-grid">
+      <div class="doc-card doc-card--accent">
+        <span class="big">20 %</span>
+        <p>Предоплата до начала работы. Остаток только после проверки результата.</p>
+      </div>
+      <div class="doc-card doc-card--soft">
+        <span class="big">14 дней</span>
+        <p>Бесплатных правок после сдачи: недочёты исправляем без доплат.</p>
+      </div>
+      <div class="doc-card">
+        <span class="big">Код ваш</span>
+        <p>Программа и все доступы принадлежат вам. Можно продолжить с любым другим разработчиком.</p>
+      </div>
+      <div class="doc-card doc-card--soft">
+        <span class="big">0 ₽</span>
+        <p>Консультация и оценка задачи. Если задачу нельзя сделать быстро и недорого, скажем честно.</p>
+      </div>
+    </div>
+    <p class="doc-note">Работаем официально как самозанятые, по договору-оферте. Большие проекты делим на этапы: у каждого свой результат, срок и цена.</p>
+  </section>
+
+  <section class="doc-sec">
+    <div class="doc-card doc-card--deep">
+      <h2 class="doc-h2">Расскажите, что хотите упростить</h2>
+      <p>Напишите в Telegram-бот @kodzaden_bot. Консультация и оценка бесплатно, ответим в течение дня.</p>
+      <div class="doc-actions">
+        <a class="btn btn--light" href="https://t.me/kodzaden_bot" target="_blank" rel="noopener">Написать в @kodzaden_bot</a>
+        <a href="https://kodzaden.com/" target="_blank" rel="noopener">kodzaden.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"kodzaden-dev",p:location.pathname.replace(/^\/kodzaden-dev/,"")||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+</body>
+</html>
