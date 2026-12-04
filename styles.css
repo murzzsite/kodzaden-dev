@@ -480,6 +480,8 @@ ul, ol { list-style: none; }
 }
 @media (max-width: 380px) {
   .logo span { font-size: 16px; }
+  .digital { font-size: 30px; }
+  .btn { max-width: 100%; white-space: normal; text-align: center; padding-left: 18px; padding-right: 18px; }
 }
 
 /* ===== reduced motion ===== */
